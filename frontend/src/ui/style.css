@@ -1,0 +1,387 @@
+:root {
+  --encre: #1d2a33;
+  --discret: #66737d;
+  --papier: #f6f3ee;
+  --carte: #fffdf9;
+  --ligne: #e2dbcf;
+  --primaire: #1f4e5f;
+  --primaire-fonce: #163a47;
+  --primaire-clair: #e3edef;
+  --ok: #2d7a4c;
+  --ok-clair: #e2f1e7;
+  --ko: #b03f2b;
+  --ko-clair: #f8e4df;
+  --rayon: 10px;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--encre);
+  background: var(--papier);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--primaire);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+/* --- Mise en page --- */
+
+.entete {
+  background: var(--primaire);
+  color: #fff;
+}
+
+.entete__contenu,
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.entete__contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  flex-wrap: wrap;
+}
+
+.marque {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.marque span {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.navigation {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.navigation a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  opacity: 0.85;
+}
+
+.navigation a:hover {
+  opacity: 1;
+  background: var(--primaire-fonce);
+}
+
+.navigation a.router-link-active {
+  opacity: 1;
+  background: #fff;
+  color: var(--primaire);
+  font-weight: 600;
+}
+
+.page {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.intro {
+  margin: 0 0 1.5rem;
+  color: var(--discret);
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+}
+
+/* --- Formulaires --- */
+
+.formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+form.formulaire,
+.saisie {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--discret);
+}
+
+.formulaire__large {
+  flex: 1 1 260px;
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--encre);
+  background: #fff;
+  border: 1px solid var(--ligne);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  min-width: 0;
+}
+
+input::placeholder {
+  color: #b3b9be;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--primaire);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primaire);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--primaire-fonce);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bouton-discret {
+  color: var(--primaire);
+  background: transparent;
+  padding: 0.35rem 0.5rem;
+}
+
+.bouton-discret:hover:not(:disabled) {
+  background: var(--primaire-clair);
+}
+
+.indice {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--discret);
+}
+
+/* --- Tableaux --- */
+
+.tableau {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.tableau th,
+.tableau td {
+  padding: 0.55rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.tableau th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--discret);
+  background: var(--papier);
+}
+
+.tableau tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableau tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--ligne);
+  border-bottom: 0;
+}
+
+.montant {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.code {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-weight: 600;
+}
+
+.discret {
+  color: var(--discret);
+}
+
+.retrait {
+  padding-left: 2.2rem !important;
+}
+
+/* Saisie d'écriture */
+
+.tableau--saisie {
+  margin: 1rem 0 0.5rem;
+}
+
+.tableau--saisie th,
+.tableau--saisie td {
+  padding: 0.4rem 0.5rem;
+}
+
+.tableau--saisie select {
+  width: 100%;
+}
+
+.tableau--saisie input {
+  width: 9rem;
+  text-align: right;
+}
+
+.saisie__pied {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Journal des écritures */
+
+.ecriture {
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+.ecriture__entete {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--papier);
+  border-bottom: 1px solid var(--ligne);
+}
+
+.ecriture__total {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.tableau--compact td {
+  padding: 0.35rem 0.9rem;
+}
+
+.tableau--compact td:first-child {
+  width: 6rem;
+}
+
+.tableau--compact td.montant {
+  width: 9rem;
+}
+
+/* --- Statuts et messages --- */
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  color: var(--primaire);
+  background: var(--primaire-clair);
+}
+
+.statut {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--discret);
+}
+
+.statut--ok,
+.statut--ko {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+
+.statut--ok {
+  color: var(--ok);
+  background: var(--ok-clair);
+}
+
+.statut--ko {
+  color: var(--ko);
+  background: var(--ko-clair);
+}
+
+tfoot .statut {
+  margin-left: 0.5rem;
+}
+
+.erreur {
+  padding: 0.75rem 1rem;
+  margin: 0 0 1.5rem;
+  border-radius: var(--rayon);
+  color: var(--ko);
+  background: var(--ko-clair);
+}
+
+.vide {
+  padding: 2rem;
+  text-align: center;
+  color: var(--discret);
+  border: 1px dashed var(--ligne);
+  border-radius: var(--rayon);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

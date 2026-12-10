@@ -1,0 +1,55 @@
+name: macompta
+
+services:
+  # PostgreSQL de Supabase (mêmes extensions et rôles que la plateforme Supabase).
+  # Port 54322 sur l'hôte : convention de la CLI Supabase, évite un PostgreSQL local sur 5432.
+  db:
+    image: supabase/postgres:17.12.0.006
+    container_name: macompta-db
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-54322}:5432"
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      PGPORT: 5432
+      POSTGRES_PORT: 5432
+      PGDATABASE: postgres
+      POSTGRES_DB: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # --- Profil "app" : toute l'application en conteneurs (docker compose --profile app up) ---
+
+  backend:
+    profiles: ["app"]
+    build: ./backend
+    container_name: macompta-backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/postgres
+      DB_USER: postgres
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    container_name: macompta-frontend
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db-data:
