@@ -5,6 +5,7 @@ import EcrituresView from './views/EcrituresView.vue'
 
 export const router = createRouter({
   history: createWebHistory(),
+  scrollBehavior: (_to, _from, position) => position ?? { top: 0 },
   routes: [
     { path: '/', redirect: '/comptes' },
     { path: '/comptes', component: ComptesView },

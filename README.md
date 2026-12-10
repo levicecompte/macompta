@@ -4,7 +4,7 @@ Application de comptabilité en partie double : plan comptable, saisie d'écritu
 
 | Couche      | Technologie                                                  |
 |-------------|--------------------------------------------------------------|
-| Frontend    | Vue 3 + Vite + TypeScript, vue-router                        |
+| Frontend    | Vue 3, Vite, TypeScript, Vue Router, Tailwind CSS, grille Bootstrap et composants Bulma |
 | Backend     | Spring Boot 4.2 (Java 25), Spring Data JPA, Flyway           |
 | Base        | PostgreSQL 17 de Supabase (`supabase/postgres`) sous Docker Desktop |
 | Architecture | Hexagonale (ports & adaptateurs), vérifiée par ArchUnit     |
